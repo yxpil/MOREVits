@@ -203,6 +203,19 @@ svc.clear_empty()
 完整参数说明（每个开关建议值、显存、注意事项）见模型卡：
 [**ModelScope · MOREVits-44k-base**](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base)。
 
+## 调用示例（`examples/`）
+
+四个可直接运行的脚本，比复制 README 片段更省事：
+
+| 文件 | 用途 | 命令 |
+| --- | --- | --- |
+| `examples/quick_start.py` | 单文件转换 | `python examples/quick_start.py --input raw/song.wav --output out.wav` |
+| `examples/batch_convert.py` | 整目录批量、多档调性、断点续跑 | `python examples/batch_convert.py --input-dir raw --out-dir out --keys 0 5 12` |
+| `examples/http_server.py` | HTTP 接口 `/convert`（单卡串行） | `python examples/http_server.py --port 8000` |
+| `examples/cli_cheatsheet.md` | `inference_main.py` 参数速查表 | 文档 |
+
+说明见 [`examples/README.md`](examples/README.md)；示例会自动挑步数最大的 `G_*_infer.pth`，换权重不用改代码。
+
 
 关键配置（`configs/config.example.json`）：
 
