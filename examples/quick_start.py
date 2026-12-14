@@ -39,7 +39,7 @@ def main():
     ap.add_argument("--output", default="out.wav")
     ap.add_argument("--model-dir", default="models/morevits-44k")
     ap.add_argument("--spk", default="MiaoOut", help="本模型只有这一个说话人")
-    ap.add_argument("--key", type=int, default=0, help="升降调（半音），男声源可试 5/12")
+    ap.add_argument("--key", type=int, default=0, help="升降调（半音），让输出中位 F0 落在 290-350Hz")
     ap.add_argument("--ns", type=float, default=0.2, help="noice_scale，默认 0.2")
     ap.add_argument("--f0", default="rmvpe", help="F0 预测器：rmvpe/harvest/fcpe")
     ap.add_argument("--no-enhance", action="store_true", help="关闭 NSF-HiFiGAN 增强（= -eh 关）")

@@ -36,7 +36,7 @@ modelscope download --model Yxpilow/MOREVits-44k-base --local_dir ./models/morev
 # 原调
 python examples/quick_start.py --input raw/song.wav --output out_0key.wav
 
-# 男声源升 12 半音
+# 升 12 半音（输出约 450Hz，偏尖，仅作对照）
 python examples/quick_start.py --input raw/song.wav --key 12 --output out_12key.wav
 
 # 关闭增强（对比用）
