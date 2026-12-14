@@ -42,7 +42,7 @@ MOREVits 不是一个新模型，而是把 so-vits-svc 4.0 里**和“声音活�
 | --- | --- |
 | 当前检查点 | `G_4000_infer.pth`，**4000 步**，352 MB（已剥优化器状态，训练权重 1.06 GB） |
 | 配套文件 | `config.json`（结构 + 训练配置，推理必须一起用） |
-| 音色案例 | `demo_eh_0key.wav`（原调 + `-eh` + `ns 0.2`），后续补 0/5/12 key 三档 |
+| 音色案例 | `demo_eh_0key.wav`（4000 步，25 秒）；`assets/demo_congcong_60s_0key_eh.wav`（8000 步，整曲 60 秒） |
 | 说话人 | `MiaoOut`，单说话人，44.1 kHz |
 | 许可证 | AGPL-3.0 |
 
@@ -60,14 +60,17 @@ curl -L -o config.json       https://www.modelscope.cn/models/Yxpilow/MOREVits-4
 
 ## 音色案例：Miao
 
-模型学到的唯一音色是 `MiaoOut`，案例音频放在模型仓库（GitHub 不放二进制音频）：
+模型学到的唯一音色是 `MiaoOut`。音频主要在模型仓库，本仓库只放一个 60 秒长样本便于直接试听：
 
 | 编号 | 内容 | 参数 | 试听 |
 | --- | --- | --- | --- |
 | 001 | 华语流行男声干声 → MiaoOut（原调） | `-t 0 -eh -ns 0.2` | [demo_eh_0key.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_eh_0key.wav) |
+| 005 | 王菲《匆匆那年》整曲 2:30–3:30 → MiaoOut（8000 步，60 秒连续段） | `-t 0 -eh -ns 0.2` | [demo_congcong_60s_0key_eh.wav](assets/demo_congcong_60s_0key_eh.wav) |
 
-> 4000 步听感基线：音色已对上，长乐句气息偏弱、擦音偏糊（欠拟合）。
-> 训练到 **10000 步**会补 0 / 5 / 12 key 三档案例与 `-eh` 开关对照，并以新检查点覆盖模型仓库的权重。
+> 001 是 4000 步的 25 秒片段；005 是 **8000 步**权重转换整曲（4 分 01 秒）后截取的 2:30–3:30。
+>
+> 8000 步的听感：长乐句尾音不再塌、气息支撑明显好于 4000 步；擦音更清楚但仍有轻微金属感；间奏静音段会填入低电平气声，属模型特性而非文件损坏。
+> 长样本边界落在乐句中间，已加 80 ms 淡入淡出。
 
 ## 相比上游改了什么
 
