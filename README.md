@@ -1,15 +1,16 @@
 <div align="center">
+<h1>MOREVits</h1>
 
-# MOREVits
+<p><b>M</b>oE + <b>R</b>etrieval n-gram + <b>E</b>nhanced attention — 一个在单张消费级显卡上从头训练的歌声转换（SVC）框架</p>
 
-**M**oE + **R**etrieval n-gram + **E**nhanced attention — 一个在单张消费级显卡上从头训练的歌声转换（SVC）框架
+<p>基于 <a href="https://github.com/svc-develop-team/so-vits-svc">so-vits-svc 4.0</a> 深度改造 · 训练与推理同源 · 附带重写的 WebUI</p>
 
-基于 [so-vits-svc 4.0](https://github.com/svc-develop-team/so-vits-svc) 深度改造 · 训练与推理同源 · 附带重写的 WebUI
-
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.11-3776ab.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.7.1%2Bcu128-ee4c2c.svg)](https://pytorch.org/)
-[![GPU](https://img.shields.io/badge/GPU-sm__120%20%2F%20Blackwell-76b900.svg)](https://www.nvidia.com/)
+<p>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-green.svg" alt="License"></a>
+<img src="https://img.shields.io/badge/Python-3.11-3776ab.svg" alt="Python">
+<img src="https://img.shields.io/badge/PyTorch-2.7.1%2Bcu128-ee4c2c.svg" alt="PyTorch">
+<img src="https://img.shields.io/badge/GPU-sm__120%20%2F%20Blackwell-76b900.svg" alt="GPU">
+</p>
 
 <img src="docs/images/architecture.png" alt="MOREVits pipeline" width="100%">
 
