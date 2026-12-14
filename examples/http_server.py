@@ -32,7 +32,7 @@ import glob
 import re
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.background import BackgroundTask
+from starlette.background import BackgroundTask   # fastapi 0.x 已无 fastapi.background
 from fastapi.responses import FileResponse, JSONResponse
 
 STATE = {"svc": None, "step": 0, "device": "cuda", "enhance": True, "lock": asyncio.Lock()}
