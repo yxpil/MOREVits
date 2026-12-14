@@ -40,9 +40,9 @@ MOREVits 不是一个新模型，而是把 so-vits-svc 4.0 里**和“声音活�
 
 | 项目 | 内容 |
 | --- | --- |
-| 当前检查点 | `G_4000_infer.pth`，**4000 步**，352 MB（已剥优化器状态，训练权重 1.06 GB） |
+| 当前检查点 | `G_8000_infer.pth`，**8000 步**，352 MB（已剥优化器状态，训练权重 1.06 GB） |
 | 配套文件 | `config.json`（结构 + 训练配置，推理必须一起用） |
-| 音色案例 | `demo_eh_0key.wav`（4000 步，25 秒）；`demo_congcong_60s_0key_eh.wav`（8000 步，整曲 60 秒） |
+| 音色案例 | `demo_eh_0key.wav`（8000 步，25 秒）；`demo_congcong_60s_0key_eh.wav`（8000 步，整曲 60 秒） |
 | 说话人 | `MiaoOut`，单说话人，44.1 kHz |
 | 许可证 | AGPL-3.0 |
 
@@ -52,7 +52,7 @@ pip install modelscope
 modelscope download --model Yxpilow/MOREVits-44k-base --local_dir ./models/morevits-44k
 
 # 或直接 HTTP 下载到仓库根目录
-curl -L -o G_4000_infer.pth https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/G_4000_infer.pth
+curl -L -o G_8000_infer.pth https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/G_8000_infer.pth
 curl -L -o config.json       https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/config.json
 ```
 
@@ -64,10 +64,10 @@ curl -L -o config.json       https://www.modelscope.cn/models/Yxpilow/MOREVits-4
 
 | 编号 | 内容 | 参数 | 试听 |
 | --- | --- | --- | --- |
-| 001 | 华语流行男声干声 → MiaoOut（原调） | `-t 0 -eh -ns 0.2` | [demo_eh_0key.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_eh_0key.wav) |
+| 001 | 华语流行男声干声 → MiaoOut（原调，8000 步 25 秒） | `-t 0 -eh -ns 0.2` | [demo_eh_0key.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_eh_0key.wav) |
 | 005 | 王菲《匆匆那年》整曲 2:30–3:30 → MiaoOut（8000 步，60 秒连续段） | `-t 0 -eh -ns 0.2` | [demo_congcong_60s_0key_eh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_congcong_60s_0key_eh.wav) |
 
-> 001 是 4000 步的 25 秒片段；005 是 **8000 步**权重转换整曲（4 分 01 秒）后截取的 2:30–3:30。
+> 001–004 都是 **8000 步**权重的 25 秒片段；005 是同一权重转换整曲（4 分 01 秒）后截取的 2:30–3:30。
 >
 > 8000 步的听感：长乐句尾音不再塌、气息支撑明显好于 4000 步；擦音更清楚但仍有轻微金属感；间奏静音段会填入低电平气声，属模型特性而非文件损坏。
 > 长样本边界落在乐句中间，已加 80 ms 淡入淡出。
