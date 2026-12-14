@@ -7,6 +7,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-green.svg" alt="License"></a>
+<a href="https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base"><img src="https://img.shields.io/badge/权重-ModelScope-624aff?logo=alibabacloud" alt="ModelScope"></a>
 <img src="https://img.shields.io/badge/Python-3.11-3776ab.svg" alt="Python">
 <img src="https://img.shields.io/badge/PyTorch-2.7.1%2Bcu128-ee4c2c.svg" alt="PyTorch">
 <img src="https://img.shields.io/badge/GPU-sm__120%20%2F%20Blackwell-76b900.svg" alt="GPU">
@@ -30,6 +31,43 @@ MOREVits 不是一个新模型，而是把 so-vits-svc 4.0 里**和“声音活�
 - 推理端 WebUI 用 **Gradio 6 重写**，显存、训练状态、试听、批量、历史结果都在一页里。
 
 仓库只放**代码**：数据集、训练权重、预训练编码器都不包含（见 [快速开始](#快速开始)）。
+
+## 已发布权重（ModelScope）
+
+训练好的推理权重发在魔搭，**本仓库只放代码，权重在那边**：
+
+**https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base**
+
+| 项目 | 内容 |
+| --- | --- |
+| 当前检查点 | `G_4000_infer.pth`，**4000 步**，352 MB（已剥优化器状态，训练权重 1.06 GB） |
+| 配套文件 | `config.json`（结构 + 训练配置，推理必须一起用） |
+| 音色案例 | `demo_eh_0key.wav`（原调 + `-eh` + `ns 0.2`），后续补 0/5/12 key 三档 |
+| 说话人 | `MiaoOut`，单说话人，44.1 kHz |
+| 许可证 | AGPL-3.0 |
+
+```bash
+# 下载（SDK）
+pip install modelscope
+modelscope download --model Yxpilow/MOREVits-44k-base --local_dir ./models/morevits-44k
+
+# 或直接 HTTP 下载到仓库根目录
+curl -L -o G_4000_infer.pth https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/G_4000_infer.pth
+curl -L -o config.json       https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/config.json
+```
+
+> 权重与代码**必须配对**：MoE / 混合注意力 / n-gram 都在本仓库的 `models.py` 里，官方 so-vits-svc 4.0 加载不了这份权重，反之亦然。
+
+## 音色案例：Miao
+
+模型学到的唯一音色是 `MiaoOut`，案例音频放在模型仓库（GitHub 不放二进制音频）：
+
+| 编号 | 内容 | 参数 | 试听 |
+| --- | --- | --- | --- |
+| 001 | 华语流行男声干声 → MiaoOut（原调） | `-t 0 -eh -ns 0.2` | [demo_eh_0key.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_eh_0key.wav) |
+
+> 4000 步听感基线：音色已对上，长乐句气息偏弱、擦音偏糊（欠拟合）。
+> 训练到 **10000 步**会补 0 / 5 / 12 key 三档案例与 `-eh` 开关对照，并以新检查点覆盖模型仓库的权重。
 
 ## 相比上游改了什么
 
@@ -136,15 +174,35 @@ python train.py -c configs/config.json -m 44k
 | `rmvpe.pt` | `pretrain/` | RMVPE F0 预测器 |
 | `nsf_hifigan/model/` | `pretrain/nsf_hifigan/model/` | NSF-HiFiGAN 声码器权重 |
 
-推理/试听：
+推理/试听（三种方式，效果一致）：
 
 ```bash
+# A. 命令行：文件先放进 raw/，-n 只写文件名
 python inference_main.py -m logs/44k/G_xxxx.pth -c configs/config.json \
-       -n input.wav -s speaker -cr 0.5 -f0p rmvpe
-# 或直接开界面
-start_webui.bat        # Windows
+       -n input.wav -s MiaoOut -cr 0 -f0p rmvpe -t 0 -eh -ns 0.2 -wf wav
+
+# B. WebUI：双击直开，模型目录自动识别步数最大的 G_*.pth
+start_webui.bat        # Windows，可传端口：start_webui.bat 7861
 ./start_webui.sh       # Linux / macOS
 ```
+
+```python
+# C. Python API
+from inference.infer_tool import Svc
+import soundfile as sf
+
+svc = Svc("logs/44k/G_xxxx.pth", "configs/config.json", device="cuda",
+          cluster_model_path="", nsf_hifigan_enhance=True)
+audio = svc.slice_inference(raw_audio_path="input.wav", spk="MiaoOut", tran=0,
+                            slice_db=-40, cluster_infer_ratio=0, auto_predict_f0=False,
+                            noice_scale=0.2, f0_predictor="rmvpe")
+sf.write("out.wav", audio, svc.target_sample)   # 44100 Hz 单声道
+svc.clear_empty()
+```
+
+完整参数说明（每个开关建议值、显存、注意事项）见模型卡：
+[**ModelScope · MOREVits-44k-base**](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base)。
+
 
 关键配置（`configs/config.example.json`）：
 
