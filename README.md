@@ -42,7 +42,7 @@ MOREVits 不是一个新模型，而是把 so-vits-svc 4.0 里**和“声音活�
 | --- | --- |
 | 当前检查点 | `G_4000_infer.pth`，**4000 步**，352 MB（已剥优化器状态，训练权重 1.06 GB） |
 | 配套文件 | `config.json`（结构 + 训练配置，推理必须一起用） |
-| 音色案例 | `demo_eh_0key.wav`（4000 步，25 秒）；`assets/demo_congcong_60s_0key_eh.wav`（8000 步，整曲 60 秒） |
+| 音色案例 | `demo_eh_0key.wav`（4000 步，25 秒）；`demo_congcong_60s_0key_eh.wav`（8000 步，整曲 60 秒） |
 | 说话人 | `MiaoOut`，单说话人，44.1 kHz |
 | 许可证 | AGPL-3.0 |
 
@@ -60,12 +60,12 @@ curl -L -o config.json       https://www.modelscope.cn/models/Yxpilow/MOREVits-4
 
 ## 音色案例：Miao
 
-模型学到的唯一音色是 `MiaoOut`。音频主要在模型仓库，本仓库只放一个 60 秒长样本便于直接试听：
+模型学到的唯一音色是 `MiaoOut`，案例音频都放在模型仓库（GitHub 不放二进制音频，只给链接）：
 
 | 编号 | 内容 | 参数 | 试听 |
 | --- | --- | --- | --- |
 | 001 | 华语流行男声干声 → MiaoOut（原调） | `-t 0 -eh -ns 0.2` | [demo_eh_0key.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_eh_0key.wav) |
-| 005 | 王菲《匆匆那年》整曲 2:30–3:30 → MiaoOut（8000 步，60 秒连续段） | `-t 0 -eh -ns 0.2` | [demo_congcong_60s_0key_eh.wav](assets/demo_congcong_60s_0key_eh.wav) |
+| 005 | 王菲《匆匆那年》整曲 2:30–3:30 → MiaoOut（8000 步，60 秒连续段） | `-t 0 -eh -ns 0.2` | [demo_congcong_60s_0key_eh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_congcong_60s_0key_eh.wav) |
 
 > 001 是 4000 步的 25 秒片段；005 是 **8000 步**权重转换整曲（4 分 01 秒）后截取的 2:30–3:30。
 >
