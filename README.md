@@ -40,9 +40,9 @@ MOREVits 不是一个新模型，而是把 so-vits-svc 4.0 里**和“声音活�
 
 | 项目 | 内容 |
 | --- | --- |
-| 当前检查点 | `G_8000_infer.pth`，**8000 步**，352 MB（已剥优化器状态，训练权重 1.06 GB） |
+| 当前检查点 | `G_14000_infer.pth`，**14000 步**，352 MB（已剥优化器状态，训练权重 1.06 GB） |
 | 配套文件 | `config.json`（结构 + 训练配置，推理必须一起用） |
-| 音色案例 | 4 段 25.00 秒片段（0 / 5 / 12 key + 关闭增强对照，各 2.1 MB）放在 `voice_case/`；另有 `demo_eh_0key.wav`（原调增强）与 `demo_congcong_60s_0key_eh.wav`（整曲 60 秒，5.0 MB） |
+| 音色案例 | 4 段 25.00 秒片段（0 / 5 / 12 key + 关闭增强对照，各 2.1 MB）放在 `voice_case/`；另有 `demo_eh_0key.wav`（原调增强）、`demo_congcong_60s_0key_eh.wav`（女声整曲 60 秒，5.0 MB）与 `demo_huxia_30s_3key_eh.wav`（男声《同桌的你》30 秒，+3 key，2.5 MB） |
 | 说话人 | `MiaoOut`，单说话人，44.1 kHz |
 | 许可证 | AGPL-3.0 |
 
@@ -52,7 +52,7 @@ pip install modelscope
 modelscope download --model Yxpilow/MOREVits-44k-base --local_dir ./models/morevits-44k
 
 # 或直接 HTTP 下载到仓库根目录
-curl -L -o G_8000_infer.pth https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/G_8000_infer.pth
+curl -L -o G_14000_infer.pth https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/G_14000_infer.pth
 curl -L -o config.json       https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/config.json
 ```
 
@@ -65,15 +65,17 @@ curl -L -o config.json       https://www.modelscope.cn/models/Yxpilow/MOREVits-4
 | 编号 | 内容 | 参数 | 试听 |
 | --- | --- | --- | --- |
 | 001 | 华语流行男声干声 → MiaoOut（原调 + 增强，25.00 秒 / 2.1 MB） | `-t 0 -eh -ns 0.2` | [demo_eh_0key.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_eh_0key.wav) |
-| 002 | 同一段干声，升 5 半音 + 增强（25.00 秒） | `-t 5 -eh -ns 0.2` | [case_8000_5key_eh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/voice_case/case_8000_5key_eh.wav) |
-| 003 | 同一段干声，升 12 半音 + 增强（25.00 秒） | `-t 12 -eh -ns 0.2` | [case_8000_12key_eh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/voice_case/case_8000_12key_eh.wav) |
-| 004 | 同一段干声，原调 + **关闭增强**（对照，25.00 秒） | `-t 0 -ns 0.2` | [case_8000_0key_noeh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/voice_case/case_8000_0key_noeh.wav) |
-| 005 | 王菲《匆匆那年》整曲 2:30–3:30 → MiaoOut（8000 步，60 秒连续段） | `-t 0 -eh -ns 0.2` | [demo_congcong_60s_0key_eh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_congcong_60s_0key_eh.wav) |
+| 002 | 同一段干声，升 5 半音 + 增强（25.00 秒） | `-t 5 -eh -ns 0.2` | [case_14000_5key_eh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/voice_case/case_14000_5key_eh.wav) |
+| 003 | 同一段干声，升 12 半音 + 增强（25.00 秒） | `-t 12 -eh -ns 0.2` | [case_14000_12key_eh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/voice_case/case_14000_12key_eh.wav) |
+| 004 | 同一段干声，原调 + **关闭增强**（对照，25.00 秒） | `-t 0 -ns 0.2` | [case_14000_0key_noeh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/voice_case/case_14000_0key_noeh.wav) |
+| 005 | 王菲《匆匆那年》整曲 2:30–3:30 → MiaoOut（60 秒连续段，5.0 MB） | `-t 0 -eh -ns 0.2` | [demo_congcong_60s_0key_eh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_congcong_60s_0key_eh.wav) |
+| 006 | 胡夏《同桌的你》干声 2:50–3:20 → MiaoOut（+3 key，30 秒连续段，2.5 MB） | `-t 3 -eh -ns 0.2` | [demo_huxia_30s_3key_eh.wav](https://www.modelscope.cn/models/Yxpilow/MOREVits-44k-base/resolve/master/demo_huxia_30s_3key_eh.wav) |
 
-> 001–004 都是 **8000 步**权重（`G_8000_infer.pth`，352 MB）生成的 **25.00 秒**片段，输入是同一段 25 秒华语流行男声干声，只改升降调与 `-eh` 开关，可直接横向对比；`case_8000_0key_eh.wav` 与 `demo_eh_0key.wav` 是同一次生成的两个文件名（前者在 `voice_case/`）。
+> 001–004 都是 **14000 步**权重（`G_14000_infer.pth`，352 MB）生成的 **25.00 秒**片段，输入是同一段 25 秒华语流行男声干声，只改升降调与 `-eh` 开关，可直接横向对比；`case_14000_0key_eh.wav` 与 `demo_eh_0key.wav` 是同一次生成的两个文件名（前者在 `voice_case/`）。
 >
-> 8000 步的听感：长乐句尾音不再塌、气息支撑明显好于 4000 步；擦音更清楚但仍有轻微金属感；间奏静音段会填入低电平气声，属模型特性而非文件损坏。
-> 长样本边界落在乐句中间，已加 80 ms 淡入淡出。
+> 14000 步的听感：长乐句尾音不再塌；相比 8000 步混入了 873 段 TTS 朗读（约 1.3 小时，edge-tts Xiaoyi / Xiaoxiao，单说话人 id 共用），**说话转换**可用了——新闻稿 32 个关键词的 Whisper 命中 2/32 → 14/32（源 26/32），但带口音。
+>
+> **已知缺陷**：爆破音 `p / b` 等双唇塞音几乎发不出。006 的 2:50–3:20 里「谁把你的长发**盘起**」（约 3:06–3:08）的 `p` 听不出来，像「án 起」，Whisper 转写为「承担远情」。间奏静音段会填入低电平气声，属模型特性而非文件损坏；长样本边界落在乐句中间，已加 80 ms 淡入淡出。
 
 ## 相比上游改了什么
 
@@ -135,16 +137,16 @@ MoE 的 top-1 路由天然每步都有未被激活的专家，DDP 会因此报 �
 
 | 指标 | 数值 |
 | --- | --- |
-| 训练数据 | 1691 条 / **3.80 小时** / 有声比 76% / **单人女声**（抽样中位 F0 ≈330 Hz） |
+| 训练数据 | 1666 条歌曲切片（**4.5 小时**，单人女声，抽样中位 F0 ≈330 Hz）+ 873 段 edge-tts 朗读（约 1.3 小时，407 条文本，重复 2 倍混排，占比 51.2%） |
 | 生成器 / 判别器 | **92.20 M** / 46.75 M 参数 |
 | 训练配置 | batch 4 · BF16 · 2.97 s 片段 · 单卡 RTX 5060 Ti 16 GB |
 | 显存 / 功耗 | 12.1–12.5 GB / 109–124 W（约 5.7 分钟一个 epoch） |
-| 训练稳定性 | **8000 步**无 NaN、无 OOM，`reference_loss` 590 → **39.78**（第 8000 步实测，末段 7600–8000 步在 37.2–41.8 震荡） |
+| 训练稳定性 | **14000 步**无 NaN、无 OOM，`reference_loss` 590 → **39.78**（8000 步）→ **36.71**（第 14000 步，末段 36–45 震荡） |
 | 推理速度 | 7.06 s 音频端到端 **4.0 s**（其中 VITS 前向 0.82 s） |
 
 <img src="docs/images/train_loss.png" alt="training loss" width="100%">
 
-> 曲线开头的 590 是 `reference_loss` 的 EMA 预热期，不是真实损失尖峰；第 3 个采样点后进入平台，8000 步时收敛在 **39.78**（末段 37–42 震荡，batch 只有 4，属正常区间）。
+> 曲线开头的 590 是 `reference_loss` 的 EMA 预热期，不是真实损失尖峰；第 3 个采样点后进入平台。8000 步时 39.78；混入朗读并 `shuffle=True` 后 10000 步 40.46、14000 步 36.71（末段 36–45 震荡，batch 只有 4，属正常区间）。
 
 ## 快速开始
 

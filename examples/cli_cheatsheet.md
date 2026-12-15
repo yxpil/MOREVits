@@ -7,17 +7,17 @@
 ```bash
 # 1) 原调 + 增强（本模型推荐起点）
 python inference_main.py \
-  -m models/morevits-44k/G_4000_infer.pth -c models/morevits-44k/config.json \
+  -m models/morevits-44k/G_14000_infer.pth -c models/morevits-44k/config.json \
   -n song.wav -t 0 -s MiaoOut -f0p rmvpe -eh -ns 0.2 -cr 0 -wf wav
 
 # 2) 一次出多档调性（-t 接受多个值，与 -n 数量对齐）
 python inference_main.py \
-  -m models/morevits-44k/G_4000_infer.pth -c models/morevits-44k/config.json \
+  -m models/morevits-44k/G_14000_infer.pth -c models/morevits-44k/config.json \
   -n song.wav -t 0 5 12 -s MiaoOut -f0p rmvpe -eh -ns 0.2 -cr 0 -wf wav
 
 # 3) 关闭增强做对照
 python inference_main.py \
-  -m models/morevits-44k/G_4000_infer.pth -c models/morevits-44k/config.json \
+  -m models/morevits-44k/G_14000_infer.pth -c models/morevits-44k/config.json \
   -n song.wav -t 0 -s MiaoOut -f0p rmvpe -ns 0.2 -cr 0 -wf wav
 ```
 
